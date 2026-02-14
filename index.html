@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<title>Alla hjärtans dag</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    overflow: hidden;
+    font-family: "Segoe UI", sans-serif;
+    background: linear-gradient(135deg, #ff9eb5, #ffd1dc);
+    text-align: center;
+}
+
+h1 {
+    font-size: 4rem;
+    margin-top: 120px;
+    color: white;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+#buttons {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 80px;
+}
+
+button {
+    padding: 22px 50px;
+    font-size: 30px;
+    border: none;
+    border-radius: 16px;
+    cursor: pointer;
+}
+
+#yes {
+    background: #ff2d55;
+    color: white;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+}
+
+#no {
+    background: #555;
+    color: white;
+    position: relative;
+}
+
+/* flygande hjärtan */
+.heart {
+    position: absolute;
+    color: rgba(255,255,255,0.7);
+    font-size: 24px;
+    animation: float 10s linear infinite;
+}
+
+@keyframes float {
+    from { transform: translateY(100vh); }
+    to { transform: translateY(-10vh); }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Vill du vara min Valentine? 🌹❤️</h1>
+
+<div id="buttons">
+    <button id="yes" onclick="window.location.href='yes.html'">JA</button>
+    <button id="no">NEJ</button>
+</div>
+
+<script>
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+
+let yesSize = 1;
+let noSize = 1;
+let activated = false;
+
+function teleport() {
+    if (!activated) {
+        const rect = noBtn.getBoundingClientRect();
+        noBtn.style.position = "absolute";
+        noBtn.style.left = rect.left + "px";
+        noBtn.style.top = rect.top + "px";
+        activated = true;
+    }
+
+    const padding = 20;
+    const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+    const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+    const x = Math.random() * maxX + padding;
+    const y = Math.random() * maxY + padding;
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    yesSize += 0.15;
+    yesBtn.style.transform = `scale(${yesSize})`;
+
+    noSize *= 0.9;
+    noBtn.style.transform = `scale(${noSize})`;
+}
+
+document.addEventListener("mousemove", (e) => {
+    const rect = noBtn.getBoundingClientRect();
+    const dx = e.clientX - (rect.left + rect.width/2);
+    const dy = e.clientY - (rect.top + rect.height/2);
+    const dist = Math.sqrt(dx*dx + dy*dy);
+
+    if (dist < 120) teleport();
+});
+
+// flygande hjärtan
+for (let i = 0; i < 25; i++) {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = Math.random() > 0.5 ? "❤️" : "🌹";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (20 + Math.random() * 40) + "px";
+    heart.style.animationDuration = (6 + Math.random() * 10) + "s";
+    document.body.appendChild(heart);
+}
+</script>
+
+</body>
+</html>
